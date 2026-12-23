@@ -1,5 +1,5 @@
 (() => {
-  const REPO = "ldjx7/multi-agent-account-manager";
+  const REPO = "TaIn-cy/multi-agent-account-manager";
   const RELEASE_BASE = `https://github.com/${REPO}/releases/latest/download/`;
 
   const OS_DOWNLOADS = {
@@ -145,7 +145,6 @@
       metric_platforms: "macOS · Win · 移动端",
       metric_tools: "本地 / 远程电脑操控",
       metric_crypto: "零知识端到端同步",
-      hero_social_group: "QQ / 微信交流群",
       hero_window_tag: "多 AI 协同群聊",
       float_1_title: "协议直连加速",
       float_1_desc: "轻量直连 · 可切 WebView",
@@ -235,7 +234,6 @@
       copy: "复制",
       copied: "已复制",
       faq_kicker: "常见问题与社群",
-      faq_title: "常见问题与交流群",
       faq_1_q: "叠号使用什么账号？收费吗？",
       faq_1_a:
         "叠号完全开源免费（Apache-2.0），你在叠号中登录自己的各平台 AI 服务账号或配置自有 API Key，订阅与额度由对应服务提供。",
@@ -249,18 +247,6 @@
       faq_4_a:
         "支持 Docker 一键运行 ghcr.io/ldjx7/diehao-sync-server:latest，或点击上方按钮一键部署到 Cloudflare Workers；也支持局域网扫码直传与 WebDAV。",
       faq_5_q: "遇到 Bug 或想许愿新平台怎么反馈？",
-      faq_5_a: "欢迎加入右侧交流群反馈，或在 GitHub Issues 提交版本号、系统信息与复现步骤。",
-      comm_title: "交流群",
-      comm_desc: "问题反馈 · 许愿新平台适配 · 交流多账号与智能体玩法",
-      comm_x_desc: "关注作者动态、版本预告与新功能分享",
-      comm_qq: "作者 QQ",
-      comm_qq2: "QQ 交流 3群",
-      comm_wechat: "作者个人微信",
-      comm_wechat2: "微信交流 4群",
-      comm_wechat_tip: "扫码加好友",
-      comm_wechat2_tip: "扫码入微信4群",
-      comm_show_qr: "查看二维码",
-      comm_hide_qr: "收起二维码",
       footer_sub: "Multi-Agent Account Manager",
       footer_releases: "发布记录",
       footer_issues: "问题反馈",
@@ -285,7 +271,6 @@
       metric_platforms: "macOS · Win · Mobile",
       metric_tools: "Local / Remote Control",
       metric_crypto: "Zero-Knowledge Sync",
-      hero_social_group: "QQ / WeChat Groups",
       hero_window_tag: "Multi-AI Group Chat",
       float_1_title: "Direct Protocol Engine",
       float_1_desc: "Lightweight · Switchable WebView",
@@ -374,8 +359,8 @@
         "On Windows SmartScreen click More info → Run anyway (WebView2 runtime required, built into Win11). On iOS sideload via Sideloadly / SideStore / AltStore and trust the profile in Settings.",
       copy: "Copy",
       copied: "Copied",
-      faq_kicker: "FAQ & Community",
-      faq_title: "Questions & Community",
+      faq_kicker: "FAQ",
+      faq_title: "Questions",
       faq_1_q: "What accounts does Diehao use? Is it free?",
       faq_1_a:
         "Diehao is 100% free and open source (Apache-2.0). Sign in with your own AI service accounts or API keys; quotas come from your providers.",
@@ -389,18 +374,7 @@
       faq_4_a:
         "Run ghcr.io/ldjx7/diehao-sync-server:latest via Docker or click Deploy CF Sync Worker above. LAN QR and WebDAV are also built in.",
       faq_5_q: "Where can I report bugs or request new platforms?",
-      faq_5_a: "Join the community groups on the right or open an issue on GitHub with your version, OS, and repro steps.",
-      comm_title: "Community",
-      comm_desc: "Feedback · Platform requests · Multi-agent workflows",
-      comm_x_desc: "Follow updates, release previews & tips",
-      comm_qq: "Author QQ",
-      comm_qq2: "QQ Group 3",
-      comm_wechat: "Author WeChat",
-      comm_wechat2: "WeChat Group 4",
-      comm_wechat_tip: "Scan to add",
-      comm_wechat2_tip: "Scan to join WeChat 4",
-      comm_show_qr: "Show QR",
-      comm_hide_qr: "Hide QR",
+      faq_5_a: "Open an issue on GitHub with your version, OS, and repro steps.",
       footer_sub: "Multi-Agent Account Manager",
       footer_releases: "Releases",
       footer_issues: "Issues",
@@ -414,7 +388,6 @@
 
   const QR_INFO = {
     qq2: {
-      src: "./assets/community-qr-2.jpg",
       zh: "QQ 交流 3群（1138663613）",
       en: "QQ Group 3 (1138663613)",
     },
@@ -424,7 +397,6 @@
       en: "WeChat Group 4 (Scan to join)",
     },
     qq: {
-      src: "./assets/community-qr.jpg",
       zh: "作者 QQ（550964438）",
       en: "Author QQ (550964438)",
     },
@@ -556,7 +528,6 @@
       const isOpen = activeQr === btn.dataset.qrToggle;
       btn.classList.toggle("is-open", isOpen);
       btn.setAttribute("aria-expanded", String(isOpen));
-      btn.textContent = isOpen ? dict.comm_hide_qr : dict.comm_show_qr;
     });
 
     if (!drawer || !titleEl || !imgEl) return;

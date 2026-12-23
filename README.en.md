@@ -1,60 +1,18 @@
 # Multi-Agent Account Manager (Diehao)
 
+
+> **Upstream**: [ldjx7/multi-agent-account-manager](https://github.com/ldjx7/multi-agent-account-manager) (this repo is the clean build: no sponsor ads, no giveaways)
+
 [简体中文](README.md) | **English**
 
-[![Website](https://img.shields.io/badge/Website-diehao.ldjx7.qzz.io-1556e8?style=flat-square)](https://diehao.ldjx7.qzz.io)
-[![Guide](https://img.shields.io/badge/Guide-Visual%20Handbook-0ea5e9?style=flat-square)](https://diehao.ldjx7.qzz.io/guide)
-[![Release](https://img.shields.io/github/v/release/ldjx7/multi-agent-account-manager?style=flat-square&label=Release)](https://github.com/ldjx7/multi-agent-account-manager/releases)
+[![Release](https://img.shields.io/github/v/release/TaIn-cy/multi-agent-account-manager?style=flat-square&label=Release)](https://github.com/TaIn-cy/multi-agent-account-manager/releases)
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Android%20%7C%20iOS-2ea44f?style=flat-square)](#download--installation)
-[![X](https://img.shields.io/badge/X-@ldjx__7-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/ldjx_7)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square)](LICENSE)
 [![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-0064e0?style=flat-square)](https://linux.do/)
 
-> **Website**: [diehao.ldjx7.qzz.io](https://diehao.ldjx7.qzz.io) | **Visual Guide**: [diehao.ldjx7.qzz.io/guide](https://diehao.ldjx7.qzz.io/guide) | **Telegram**: [Join](https://t.me/+MvesIGdQFGxiODk9) | **QQ Group 3**: **`1138663613`**
 
 [Quick Start](#3-minute-quick-start) · [Features](#key-features) · [Screenshots](#screenshots) · [Download](#download--installation) · [Development](#local-development)
 
-<!-- SPONSORS:START -->
-## Sponsors
-
-> Sponsored by third parties. Diehao is not affiliated with or liable for these services.
-
-<table>
-  <tr>
-    <td align="center" width="410">
-      <a href="https://api.diehao.top/r/sp/yund_pro?src=readme" target="_blank" rel="noopener noreferrer"><img src="https://api.diehao.top/sponsors/yund-poster-wide.jpg?v=20261222" alt="YunD.Pro 云巅" width="360" /></a><br />
-      <a href="https://api.diehao.top/r/sp/yund_pro?src=readme" target="_blank" rel="noopener noreferrer"><strong>YunD.Pro 云巅</strong></a> <code>批发低至1元</code> · <a href="https://api.diehao.top/r/sp/yund_pro?src=readme" target="_blank" rel="noopener noreferrer">立即选购 ↗</a><br /><sub>叠号专属 Muse CK 号一键导入，AI 订阅代充 · 成品号 · 邮箱</sub>
-    </td>
-    <td align="center" width="410">
-      <a href="https://api.diehao.top/r/sp/pepeip?src=readme" target="_blank" rel="noopener noreferrer"><img src="https://api.diehao.top/sponsors/pepeip-poster-wide.jpg?v=20261222e" alt="PepeIP" width="360" /></a><br />
-      <a href="https://api.diehao.top/r/sp/pepeip?src=readme" target="_blank" rel="noopener noreferrer"><strong>PepeIP</strong></a> <code>赞助商</code> · <a href="https://api.diehao.top/r/sp/pepeip?src=readme" target="_blank" rel="noopener noreferrer">访问官网 ↗</a><br /><sub>海外原生静态住宅 IP 与跨境业务服务器资源，适用于跨境电商与海外业务环境</sub>
-    </td>
-  </tr>
-</table>
-<!-- SPONSORS:END -->
-
-## Join the Community
-
-<table>
-  <tr>
-    <td align="center"><img src="public/community-qr-2.jpg" alt="QQ Group 3 QR Code" width="170" /><br/><sub><b>QQ Group 3</b><br/><code>1138663613</code></sub></td>
-    <td align="center"><img src="public/community-wechat-qr-2.jpg" alt="WeChat Group 4 QR Code" width="170" /><br/><sub><b>WeChat Group 4</b><br/>Scan to join</sub></td>
-    <td align="center"><img src="public/community-qr.jpg" alt="Author QQ QR Code" width="170" /><br/><sub><b>Author QQ</b><br/><code>550964438</code></sub></td>
-    <td align="center"><img src="public/community-wechat-qr.jpg" alt="Author WeChat QR Code" width="170" /><br/><sub><b>Author WeChat</b><br/>Personal contact</sub></td>
-  </tr>
-</table>
-
-> Bug reports, feature requests & workflows | [Telegram](https://t.me/+MvesIGdQFGxiODk9) · [X (`@ldjx_7`)](https://x.com/ldjx_7)
-
-## Token Sponsor
-
-If Diehao saves you time, feel free to sponsor a few AI tokens ☕ (free & open source, completely optional!).
-
-<p>
-  <img src="public/sponsor-wechat.jpg" alt="WeChat Pay QR Code" width="170" />
-  <img src="public/sponsor-alipay.jpg" alt="Alipay QR Code" width="170" />
-  <img src="public/sponsor-binance.png" alt="Binance Pay QR Code" width="170" />
-</p>
 
 ---
 
@@ -62,11 +20,10 @@ If Diehao saves you time, feel free to sponsor a few AI tokens ☕ (free & open 
 
 ## 3-Minute Quick Start
 
-1. **Install & launch**: Download from [Releases](https://github.com/ldjx7/multi-agent-account-manager/releases). On macOS, drag to `/Applications` and run `xattr -rd com.apple.quarantine /Applications/叠号.app` if blocked; on Windows, click **More info → Run anyway**.
+1. **Install & launch**: Download from [Releases](https://github.com/TaIn-cy/multi-agent-account-manager/releases). On macOS, drag to `/Applications` and run `xattr -rd com.apple.quarantine /Applications/叠号.app` if blocked; on Windows, click **More info → Run anyway**.
 2. **Add your first account**: Pick a platform on the left → click **+ Add** to sign in. If Google sign-in is blocked, export cookies from Chrome and paste them in.
 3. **Explore as needed**: Use **Proxy Pool** for separate exit IPs, **QR Sync** for mobile, or **Group Chat** to coordinate multiple AIs.
 
-> Step-by-step illustrated walkthroughs live at **[diehao.ldjx7.qzz.io/guide](https://diehao.ldjx7.qzz.io/guide)**.
 
 ## Supported Platforms
 
@@ -110,7 +67,7 @@ If Diehao saves you time, feel free to sponsor a few AI tokens ☕ (free & open 
 
 ## Download & Installation
 
-Download from [GitHub Releases](https://github.com/ldjx7/multi-agent-account-manager/releases) (in-place upgrades keep all accounts):
+Download from [GitHub Releases](https://github.com/TaIn-cy/multi-agent-account-manager/releases) (in-place upgrades keep all accounts):
 
 | Platform | File | Notes |
 | --- | --- | --- |
@@ -120,7 +77,7 @@ Download from [GitHub Releases](https://github.com/ldjx7/multi-agent-account-man
 | iOS | `account-manager-ios-unsigned.ipa` | Unsigned iOS 17.0+ IPA (Simplified Chinese prompts); self-sign via Sideloadly / SideStore / AltStore |
 | Browser Extension | `account-manager-browser-extension.zip` | Load unpacked in Chrome / Edge Developer Mode |
 
-> Self-hosted sync server: `ghcr.io/ldjx7/diehao-sync-server:latest` ([`sync-server/`](sync-server)) | [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ldjx7/multi-agent-account-manager/tree/main/sync-server-cf)
+> Self-hosted sync server: `ghcr.io/ldjx7/diehao-sync-server:latest` ([`sync-server/`](sync-server)) | [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/TaIn-cy/multi-agent-account-manager/tree/main/sync-server-cf)
 
 ## Local Development
 

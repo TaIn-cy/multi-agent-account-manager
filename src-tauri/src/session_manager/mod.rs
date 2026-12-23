@@ -2194,7 +2194,7 @@ impl SessionManager {
 
   pub fn set_ui_language(&self, english: bool) {
     self.ui_english.store(english, Ordering::Relaxed);
-    crate::welfare::set_ui_language(english);
+    crate::account_server::set_ui_language(english);
   }
 
   fn notification_text<'a>(&self, chinese: &'a str, english: &'a str) -> &'a str {

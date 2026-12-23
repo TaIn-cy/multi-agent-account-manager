@@ -196,7 +196,6 @@ npx -y @playwright/mcp@latest`;
               { src: "./assets/guide/desktop-v05-settings-general.png", caption: "常规设置：语言、缩放、下载目录、托盘等" },
               { src: "./assets/guide/desktop-v05-settings-notify.png", caption: "提醒与保活：提示音、检测间隔、全局快捷键" },
             ],
-            callout: "顺带一提：若客户端里有「福利活动 · 社区抽奖」，需要先在账号里绑定并验证邮箱，才能免费报名参与。",
           },
         ],
       },
@@ -281,7 +280,6 @@ npx -y @playwright/mcp@latest`;
               { src: "./assets/guide/desktop-v05-settings-general.png", caption: "General settings: language, zoom, tray, downloads" },
               { src: "./assets/guide/desktop-v05-settings-notify.png", caption: "Alerts & keep-alive: sounds, interval, global shortcut" },
             ],
-            callout: "Note: When community lottery events are active, bind and verify an email on your account first to join for free.",
           },
         ],
       },
@@ -955,7 +953,6 @@ npx -y @playwright/mcp@latest`;
       copy: "复制",
       copied: "已复制",
       footer_sub: "Multi-Agent Account Manager",
-      footer_community: "交流群",
     },
     en: {
       skip: "Skip to content",
@@ -982,7 +979,6 @@ npx -y @playwright/mcp@latest`;
       copy: "Copy",
       copied: "Copied",
       footer_sub: "Multi-Agent Account Manager",
-      footer_community: "Community",
     },
   };
 
