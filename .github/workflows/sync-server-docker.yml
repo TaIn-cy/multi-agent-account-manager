@@ -25,6 +25,12 @@ jobs:
     name: Docker (linux/amd64, linux/arm64)
     runs-on: ubuntu-24.04
     steps:
+      - name: Guard repository (own repo only, never upstream)
+        run: |
+          if [ "$GITHUB_REPOSITORY" != "TaIn-cy/multi-agent-account-manager" ]; then
+            echo "Refusing to run outside TaIn-cy/multi-agent-account-manager: $GITHUB_REPOSITORY" >&2
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -51,7 +57,7 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/ldjx7/diehao-sync-server
+          images: ghcr.io/ta-in-cy/diehao-sync-server
           tags: |
             type=ref,event=tag
             type=semver,pattern={{version}}

@@ -77,7 +77,7 @@ Download from [GitHub Releases](https://github.com/TaIn-cy/multi-agent-account-m
 | iOS | `account-manager-ios-unsigned.ipa` | Unsigned iOS 17.0+ IPA (Simplified Chinese prompts); self-sign via Sideloadly / SideStore / AltStore |
 | Browser Extension | `account-manager-browser-extension.zip` | Load unpacked in Chrome / Edge Developer Mode |
 
-> Self-hosted sync server: `ghcr.io/ldjx7/diehao-sync-server:latest` ([`sync-server/`](sync-server)) | [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/TaIn-cy/multi-agent-account-manager/tree/main/sync-server-cf)
+> Self-hosted sync server: `ghcr.io/ta-in-cy/diehao-sync-server:latest` ([`sync-server/`](sync-server)) | [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/TaIn-cy/multi-agent-account-manager/tree/main/sync-server-cf)
 
 ## Local Development
 

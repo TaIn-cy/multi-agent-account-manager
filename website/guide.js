@@ -35,7 +35,7 @@ http://127.0.0.1:17891-17895`;
 
   const DOCKER_SYNC_CMD = `docker run -d --name diehao-sync \\
   -p 8787:8787 -v diehao_sync:/data \\
-  ghcr.io/ldjx7/diehao-sync-server:latest`;
+  ghcr.io/ta-in-cy/diehao-sync-server:latest`;
 
   const MCP_EXAMPLE = `# 给 Claude Code / Codex 连的本地地址（在叠号里可直接一键复制）
 http://127.0.0.1:<端口>/mcp
