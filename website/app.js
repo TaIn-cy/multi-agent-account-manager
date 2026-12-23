@@ -14,7 +14,7 @@
       en: "Download for Windows",
     },
     android: {
-      file: "account-manager-android-universal-release.apk",
+      file: "account-manager-android-arm64-release.apk",
       zh: "下载 Android APK",
       en: "Download Android APK",
     },

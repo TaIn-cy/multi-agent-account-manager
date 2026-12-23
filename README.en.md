@@ -73,7 +73,7 @@ Download from [GitHub Releases](https://github.com/TaIn-cy/multi-agent-account-m
 | --- | --- | --- |
 | macOS | `account-manager-macos-universal.dmg` | Apple Silicon & Intel (macOS 14+); drag to `/Applications`, run `xattr -rd com.apple.quarantine /Applications/叠号.app` if warned |
 | Windows | `account-manager-windows-x64-setup.exe` | x64 (Win 10 / 11); SmartScreen → More info → Run anyway; WebView2 required |
-| Android | `account-manager-android-universal-release.apk` | Android 7.0+ (16KB page-aligned for Android 15/16); allow unknown apps; SHA-256 verified in-app updates |
+| Android | `account-manager-android-arm64-release.apk` | Android 7.0+ (arm64-v8a, 16KB page-aligned, Android 17 supported); allow unknown apps; SHA-256 verified in-app updates |
 | iOS | `account-manager-ios-unsigned.ipa` | Unsigned iOS 17.0+ IPA (Simplified Chinese prompts); self-sign via Sideloadly / SideStore / AltStore |
 | Browser Extension | `account-manager-browser-extension.zip` | Load unpacked in Chrome / Edge Developer Mode |
 

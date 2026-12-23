@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 70
     env:
       NDK_VERSION: 28.2.13676358
-      BUILD_TOOLS: 36.0.0
+      BUILD_TOOLS: 37.0.0
       SINGBOX_ANDROID_ABIS: arm64-v8a
       CARGO_PROFILE_RELEASE_OPT_LEVEL: z
       CARGO_PROFILE_RELEASE_LTO: thin
@@ -91,7 +91,7 @@ jobs:
           cache-dependency-path: src-tauri/mobile-sing-box/go.sum
       - name: Install Android SDK and NDK
         run: |
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;$BUILD_TOOLS" "ndk;$NDK_VERSION"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;$BUILD_TOOLS" "ndk;$NDK_VERSION"
           echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -126,14 +126,14 @@ jobs:
               )
           (zh_dir / "strings.xml").write_text(zh_txt, encoding="utf-8")
           PY
-      - name: Pin Android compileSdk/targetSdk to 36
+      - name: Pin Android compileSdk/targetSdk to 37 (Android 17)
         run: |
           python3 - <<'PY'
           import pathlib, re
           p = pathlib.Path("src-tauri/gen/android/app/build.gradle.kts")
           txt = p.read_text(encoding="utf-8")
-          txt = re.sub(r"\bcompileSdk\s*=\s*\d+", "compileSdk = 36", txt)
-          txt = re.sub(r"\btargetSdk\s*=\s*\d+", "targetSdk = 36", txt)
+          txt = re.sub(r"\bcompileSdk\s*=\s*\d+", "compileSdk = 37", txt)
+          txt = re.sub(r"\btargetSdk\s*=\s*\d+", "targetSdk = 37", txt)
           if "isMinifyEnabled = true" not in txt:
               txt = txt.replace(
                   'getByName("release") {',
@@ -240,8 +240,14 @@ jobs:
           else
             "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify --verbose "$apk"
           fi
+          "$ANDROID_HOME/build-tools/$BUILD_TOOLS/aapt" dump badging "$apk" | grep -E "sdkVersion|targetSdkVersion|native-code"
           python3 - "$apk" <<'PY'
           import struct, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as zf:
+              abis = sorted({n.split("/")[1] for n in zf.namelist() if n.startswith("lib/") and n.count("/") >= 2})
+          print(f"APK native ABIs: {abis}")
+          if abis != ["arm64-v8a"]:
+              raise SystemExit(f"Expected arm64-v8a only, got {abis}")
           apk = sys.argv[1]
           with zipfile.ZipFile(apk) as zf:
               for info in zf.infolist():
@@ -262,7 +268,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v7
         with:
-          name: android-universal-${{ env.APK_VARIANT }}
+          name: android-arm64-${{ env.APK_VARIANT }}
           path: ${{ runner.temp }}/account-manager-*.apk
           if-no-files-found: error
 
@@ -286,7 +292,7 @@ jobs:
           fi
       - uses: actions/download-artifact@v7
         with:
-          name: android-universal-release
+          name: android-arm64-release
           path: ${{ runner.temp }}/artifacts/android
       - name: Prepare release assets and latest.json
         run: |
@@ -300,7 +306,7 @@ jobs:
             exit 1
           fi
 
-          cp "$android_apk" "$pub_dir/account-manager-android-universal-release.apk"
+          cp "$android_apk" "$pub_dir/account-manager-android-arm64-release.apk"
 
           if [ ! -f browser-extension/manifest.json ]; then
             echo "Missing browser-extension/manifest.json" >&2
@@ -318,8 +324,8 @@ jobs:
             tag="v${version}"
           fi
 
-          apk_sha=$(sha256sum "$pub_dir/account-manager-android-universal-release.apk" | awk '{print $1}')
-          apk_size=$(stat -c%s "$pub_dir/account-manager-android-universal-release.apk")
+          apk_sha=$(sha256sum "$pub_dir/account-manager-android-arm64-release.apk" | awk '{print $1}')
+          apk_size=$(stat -c%s "$pub_dir/account-manager-android-arm64-release.apk")
 
           base_url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}"
           pub_date=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
@@ -337,7 +343,7 @@ jobs:
             --arg pub_date "$pub_date" \
             --arg release_page_url "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}" \
             --arg min_supported_version "${{ vars.DIEHAO_MIN_SUPPORTED_VERSION || '0.9.7' }}" \
-            --arg apk_url "${base_url}/account-manager-android-universal-release.apk" \
+            --arg apk_url "${base_url}/account-manager-android-arm64-release.apk" \
             --arg apk_sha "$apk_sha" \
             --argjson apk_size "$apk_size" \
             '{
@@ -350,7 +356,7 @@ jobs:
                 android: {
                   url: $apk_url,
                   sha256: $apk_sha,
-                  filename: "account-manager-android-universal-release.apk",
+                  filename: "account-manager-android-arm64-release.apk",
                   size: $apk_size
                 }
               }
@@ -364,7 +370,7 @@ jobs:
         run: |
           pub_dir="$RUNNER_TEMP/publish"
           files=(
-            "$pub_dir/account-manager-android-universal-release.apk"
+            "$pub_dir/account-manager-android-arm64-release.apk"
             "$pub_dir/account-manager-browser-extension.zip"
             "$pub_dir/latest.json"
           )

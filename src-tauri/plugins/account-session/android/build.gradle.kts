@@ -35,7 +35,7 @@ abstract class BuildSingBox @Inject constructor(
 
 android {
     namespace = "com.ldjx.accountmanager.session"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 24
