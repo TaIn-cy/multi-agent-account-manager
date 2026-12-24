@@ -150,6 +150,21 @@ jobs:
               )
           p.write_text(txt, encoding="utf-8")
           PY
+      - name: Patch AndroidManifest soft input mode
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path("src-tauri/gen/android/app/src/main/AndroidManifest.xml")
+          txt = p.read_text(encoding="utf-8")
+          if "android:windowSoftInputMode" not in txt:
+              txt = re.sub(
+                  r'(<activity\b[^>]*android:name="\.MainActivity")',
+                  r'\1\n            android:windowSoftInputMode="adjustResize"',
+                  txt,
+                  count=1,
+              )
+              p.write_text(txt, encoding="utf-8")
+          PY
       - name: Build test APK
         if: env.APK_VARIANT == 'debug'
         env:
@@ -338,7 +353,9 @@ jobs:
           fi
           notes="叠号纯净版 ${tag}（安卓 arm64-v8a，支持安卓 17）
 
-          纯净版说明：无赞助广告、无福利抽奖、无隐藏推广；检查更新指向本仓库，附原项目链接。本版起使用固定签名，后续版本可直接覆盖升级；从旧版/原版首次切换请先卸载（签名不同）。
+          同步上游 v0.9.14：内置大脑直连编排、Muse 视频切号、网关模型兼容、密码与 E2EE 重置、代理池优化（赞助/福利相关已在纯净版去除）。
+
+          纯净版说明：无赞助广告、无福利抽奖、无隐藏推广；检查更新指向本仓库，附原项目链接。固定签名，可直接覆盖升级 v0.9.16；从原版首次切换请先卸载（签名不同）。
 
           本次更新：
           ${notes}"
