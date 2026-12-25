@@ -32,7 +32,6 @@ jobs:
       CARGO_PROFILE_RELEASE_OPT_LEVEL: z
       CARGO_PROFILE_RELEASE_LTO: thin
       CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "1"
-      CARGO_PROFILE_RELEASE_PANIC: abort
       CARGO_PROFILE_RELEASE_STRIP: "true"
       APK_VARIANT: ${{ github.ref_type == 'tag' && 'release' || inputs.android_variant }}
     steps:
@@ -163,7 +162,14 @@ jobs:
                   txt,
                   count=1,
               )
-              p.write_text(txt, encoding="utf-8")
+          if "android:largeHeap" not in txt:
+              txt = re.sub(
+                  r'(<application\b)',
+                  r'\1 android:largeHeap="true"',
+                  txt,
+                  count=1,
+              )
+          p.write_text(txt, encoding="utf-8")
           PY
       - name: Build test APK
         if: env.APK_VARIANT == 'debug'
@@ -353,9 +359,9 @@ jobs:
           fi
           notes="叠号纯净版 ${tag}（安卓 arm64-v8a，支持安卓 17）
 
-          同步上游 v0.9.14：内置大脑直连编排、Muse 视频切号、网关模型兼容、密码与 E2EE 重置、代理池优化（赞助/福利相关已在纯净版去除）。
+          同步上游 v0.9.15：遥测默认关闭、Android TUN 绕过与群聊防闪退（largeHeap）、OpenAI 附件真实类型嗅探、订阅列表滚位保持、弹窗不透明度修复、同 IP 告警分档与开关（赞助/福利相关已在纯净版去除）。
 
-          纯净版说明：无赞助广告、无福利抽奖、无隐藏推广；检查更新指向本仓库，附原项目链接。固定签名，可直接覆盖升级 v0.9.16；从原版首次切换请先卸载（签名不同）。
+          纯净版说明：无赞助广告、无福利抽奖、无隐藏推广；检查更新指向本仓库，附原项目链接。固定签名，可直接覆盖升级 v0.9.17；从原版首次切换请先卸载（签名不同）。
 
           本次更新：
           ${notes}"
