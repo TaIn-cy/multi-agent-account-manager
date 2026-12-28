@@ -7,6 +7,21 @@ use url::Url;
 
 static UI_ENGLISH: AtomicBool = AtomicBool::new(false);
 
+pub fn is_chinese_locale_tag(raw: &str) -> bool {
+  let trimmed = raw.trim().to_ascii_lowercase();
+  if trimmed.is_empty() { return false; }
+  let base = trimmed.split(['.', '@']).next().unwrap_or("").replace('_', "-");
+  base == "zh" || base.starts_with("zh-")
+}
+pub fn detect_default_ui_english() -> bool {
+  for key in ["LC_ALL", "LC_MESSAGES", "LANG"] {
+    if let Ok(val) = std::env::var(key) {
+      let trimmed = val.trim();
+      if !trimmed.is_empty() { return !is_chinese_locale_tag(trimmed); }
+    }
+  }
+  true
+}
 pub fn set_ui_language(english: bool) {
   UI_ENGLISH.store(english, Ordering::Relaxed);
 }
